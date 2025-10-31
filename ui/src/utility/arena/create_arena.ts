@@ -1,14 +1,16 @@
 import { Transaction } from "@mysten/sui/transactions";
 
 export const createArena = (packageId: string, heroId: string) => {
-  const tx = new Transaction();
-  
-  // TODO: Add moveCall to create a battle place
-  // Function: `${packageId}::arena::create_arena`
-  // Arguments: heroId (object)
-    // Hints:
-    // Use tx.object() for the hero object
-    // This creates a shared object that others can battle against
-  
-  return tx;
+    const tx = new Transaction();
+
+    // Add moveCall to create a battle place
+    tx.moveCall({
+        target: `${packageId}::arena::create_arena`,
+        arguments: [
+            // The hero object that becomes the arena warrior
+            tx.object(heroId),
+        ]
+    });
+
+    return tx;
 };
